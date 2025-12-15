@@ -1,0 +1,34 @@
+{
+  "name": "custom-rate-limiter-using-redis",
+  "version": "1.0.0",
+  "description": "A custom rate limit with redis",
+  "main": "index.js",
+  "scripts": {
+    "dev": "ts-node src/server.ts",
+    "build": "tsc",
+    "start": "node dist/server.js",
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/VengadeshRaj/custom-rate-limiter-using-redis.git"
+  },
+  "keywords": [
+    "ratelimit"
+  ],
+  "author": "vengadesh raj",
+  "license": "ISC",
+  "bugs": {
+    "url": "https://github.com/VengadeshRaj/custom-rate-limiter-using-redis/issues"
+  },
+  "homepage": "https://github.com/VengadeshRaj/custom-rate-limiter-using-redis#readme",
+  "devDependencies": {
+    "@types/express": "^5.0.6",
+    "@types/node": "^25.0.2",
+    "ts-node": "^10.9.2",
+    "typescript": "^5.9.3"
+  },
+  "dependencies": {
+    "express": "^5.2.1"
+  }
+}
