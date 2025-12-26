@@ -1,8 +1,12 @@
 import express from "express";
+import { rateLimiter } from "./rateLimiter";
 
 const app = express();
 
+app.use(rateLimiter);
 
-app.listen(8080,()=>{
-    console.log("server is up and running..")
-})
+app.get('/', (_, res:any) => {
+  res.send('You are within limit');
+});
+
+app.listen(8080, () => console.log('Server is up and running...'));
