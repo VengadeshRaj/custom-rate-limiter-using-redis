@@ -29,6 +29,7 @@
     "typescript": "^5.9.3"
   },
   "dependencies": {
+    "@upstash/redis": "^1.36.0",
     "express": "^5.2.1",
     "redis": "^5.10.0"
   }
