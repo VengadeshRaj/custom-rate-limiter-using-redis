@@ -1,17 +1,26 @@
 const express = require('express');
-const redis = require('redis');
+import { Redis } from "@upstash/redis";
 
 const app = express();
-const client = redis.createClient({
-  url: "redis://127.0.0.1:6379",
-});
 
+export const redis = new Redis({
+  url: process.env.UPSTASH_REDIS_REST_URL,
+  token: process.env.UPSTASH_REDIS_REST_TOKEN,
+});
 let redisAvailable = true;
 
-client.connect().catch((err:any) => {
-  console.error('Redis not available. Using memory fallback.',err);
-  redisAvailable = false;
-});
+(async () => {
+  try {
+    await redis.ping();
+    console.log("Redis connected");
+  } catch (err) {
+    console.log(process.env.UPSTASH_REDIS_REST_URL)
+    console.log(process.env.UPSTASH_REDIS_REST_TOKEN)
+    console.error("Redis not available. Using memory fallback.", err);
+    redisAvailable = false;
+  }
+})();
+
 
 const memoryMap = new Map();
 
@@ -22,10 +31,10 @@ export const rateLimiter = async (req:any, res:any, next:any) => {
 
 if (redisAvailable) {
   try {
-    const requests = await client.incr(ip);
+    const requests = await redis.incr(ip);
 
     if (requests === 1) {
-      await client.expire(ip, windowInSeconds);
+      await redis.expire(ip, windowInSeconds);
     }
 
     if (requests > maxRequests) {

@@ -1,5 +1,6 @@
 import express from "express";
 import { rateLimiter } from "./rateLimiter";
+import "dotenv/config";
 
 const app = express();
 
